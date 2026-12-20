@@ -33,6 +33,8 @@ def main():
                 else:
                     if run >= 2:
                         ge2 += 1
+                        if ge2 >= 171:
+                            break
                     prev = c
                     run = 1
             if ge2 * 12 < 2048:
