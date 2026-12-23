@@ -8,9 +8,11 @@ Python 3.13 entry for the make.fun fastest run-length encoder bounty.
 Reads the single file in `/input`, writes the run-length encoding
 (`aaabbc` -> `a3b2c1`) to the matching file in `/output`.
 
-Algorithm: a hybrid chosen from a 2048-byte sample. A single uniform run
-is answered directly. Mostly-singleton inputs are interleaved with `1`
-counts and repeated pairs are collapsed by one compiled `_sre` pattern
-(no `re` import), with a runtime self-test and a plain-loop fallback.
-Run-heavy inputs use a tight byte loop with a precomputed
-letter+count table for counts under 65.
+Algorithm: a hybrid chosen from a 1024-byte sample. A single uniform run
+is answered directly by comparison. All-singleton inputs are verified
+with a big-int XOR mask and answered by interleaving `1` counts.
+Mostly-singleton inputs interleave `1` counts and collapse repeated
+pairs with one possessive compiled `_sre` pattern (no `re` import),
+with a runtime self-test. Everything else uses a tight byte loop that
+skips uniform 1024-byte chunks whole, with a precomputed letter+count
+table for counts under 19 and exact fallback for longer runs.
